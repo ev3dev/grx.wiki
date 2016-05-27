@@ -5,6 +5,7 @@ There is unfortunately a bit to do to get a sample program running besides just 
 * You must be a member of the `video` group to write to the framebuffer device (i.e. `/dev/fb0`).
 
         sudo chmod -aG video $USER
+        newgrp video # or log out and log back in
 
 * You must be root to remotely manipulate the Linux console (see below).
 
