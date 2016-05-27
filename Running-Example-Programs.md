@@ -20,6 +20,8 @@ environment variables.
     LD_LIBRARY_PATH=$BUILD/src
     # if you are using the GObject introspection typelib (e.g. python examples)
     GI_TYPELIB_PATH=$BUILD/src
+    # for debug messages
+    G_MESSAGES_DEBUG=all
 
 
 # The Linux Console
