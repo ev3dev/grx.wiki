@@ -11,6 +11,9 @@ There is unfortunately a bit to do to get a sample program running besides just 
 
 # Environment Variables
 
+If you have not actually installed the library, but just built from source, you will need to set some
+environment variables.
+
     BUILD=/path/to/build/directory # obviously, this will be the actual path where you built the code
 
     LD_LIBRARY_PATH=$BUILD/src
