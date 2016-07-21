@@ -15,13 +15,15 @@ There is unfortunately a bit to do to get a sample program running besides just 
 If you have not actually installed the library, but just built from source, you will need to set some
 environment variables.
 
-    BUILD=/path/to/build/directory # obviously, this will be the actual path where you built the code
+    export BUILD=/path/to/build/directory # obviously, this will be the actual path where you built the code
+    export SOURCE=/path/to/source/directory # obviously, this will be the actual path where you checked out the source code
 
-    LD_LIBRARY_PATH=$BUILD/src
+    export GRX_FONT_PATH=$SOURCE/fonts
+    export LD_LIBRARY_PATH=$BUILD/src:$BUILD/plugins/video_driver/gtk3
     # if you are using the GObject introspection typelib (e.g. python examples)
-    GI_TYPELIB_PATH=$BUILD/src
+    export GI_TYPELIB_PATH=$BUILD/src
     # for debug messages
-    G_MESSAGES_DEBUG=all
+    export G_MESSAGES_DEBUG=all
 
 
 # The Linux Console
