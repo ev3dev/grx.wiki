@@ -26,6 +26,9 @@ Now create a build directory, preferably outside of the source directory:
 Then build it:
 
         # If the build directory is not a sibling of the source code directory,
-        # replace .. with the actual path to the source code.
-        cmake ../grx
+        # replace `..` with the actual path to the source code.
+        cmake ../grx -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(pwd)/install
         make
+        make install
+
+Note: Since this library uses plugins, we need to install it locally to be able to actually use it. The commands above install it in the build directory instead of globally.
