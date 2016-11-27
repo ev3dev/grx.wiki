@@ -12,23 +12,28 @@ There is unfortunately a bit to do to get a sample program running besides just 
 
 # Environment Variables
 
-If you have not actually installed the library, but just built from source, you will need to set some
-environment variables.
+If you have installed the library somewhere other than the default `/usr/local/`, you will need to set some environment variables.
 
-    export BUILD=/path/to/build/directory # obviously, this will be the actual path where you built the code
-    export SOURCE=/path/to/source/directory # obviously, this will be the actual path where you checked out the source code
+    export INSTALL_DIR=$(pwd)/install # adjust this value if needed
 
-    export GRX_FONT_PATH=$SOURCE/fonts
-    export LD_LIBRARY_PATH=$BUILD/src:$BUILD/plugins/video_driver/gtk3
+    export GRX_FONT_PATH=$INSTALL_DIR/share/grx-3.0/fonts
+    export LD_LIBRARY_PATH=$INSTALL_DIR/lib
+
     # if you are using the GObject introspection typelib (e.g. python examples)
-    export GI_TYPELIB_PATH=$BUILD/src
+    export GI_TYPELIB_PATH=$INSTALL_DIR/lib/girepository-1.0
+
     # for debug messages
     export G_MESSAGES_DEBUG=all
 
 
+# Desktop Environment
+
+GRX programs can run in a windowed desktop environment.
+
+
 # The Linux Console
 
-* These programs only work from the Linux console (aka virtual terminals).
+* These programs normally run from the Linux console (aka virtual terminals).
 * These are the terminals you access using <key>ALT</key>+<key>CTRL</key>+<key>F1</key>, <key>ALT</key>+<key>CTRL</key>+<key>F2</key>, etc.
 * This means they will not work from a remote `ssh` terminal and they will not work
   from a local terminal in a window manager.
@@ -60,3 +65,5 @@ This should return something like `/dev/pts/2`. Now, back in the `conspy` termin
     LD_LIBRARY_PATH=$BUILD/src $BUILD/example/$PROGRAM >/dev/pts/2 2>&1
 
 This will redirect `stdout` and `stderr` to the second remote terminal.
+
+
