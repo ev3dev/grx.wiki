@@ -1,4 +1,4 @@
-Get the code (beware of the submodule):
+Get the code (beware of the git submodule):
 
     git clone --recursive https://github.com/ev3dev/grx
 
