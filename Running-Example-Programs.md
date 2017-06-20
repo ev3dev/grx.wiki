@@ -1,5 +1,42 @@
 There is unfortunately a bit to do to get a sample program running besides just building it.
 
+# Bitmap Fonts
+
+GRX3 uses FontConfig for resolving fonts. Most Linux systems have bitmap fonts disabled by default, so GRX3 will
+fail to find any fonts.
+
+You can either delete `/etc/fonts/conf.d/70-no-bitmap-fonts.conf` or you can create a personal config file
+at `~/.config/font-manager/local.conf`. Example:
+
+```xml
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+
+<fontconfig>
+    <!-- allow bitmap fonts -->
+    <selectfont>
+        <acceptfont>
+            <pattern>
+                <patelt name="scalable"><bool>false</bool></patelt>
+            </pattern>
+        </acceptfont>
+    </selectfont>
+
+    <!-- rename helvetica so bitmap font is not used for it -->
+    <match>
+        <test qual="any" name="family">
+            <string>helvetica</string>
+        </test>
+        <edit name="family" mode="assign">
+            <string>arial</string>
+        </edit>
+    </match>
+</fontconfig>
+```
+
+If you notice any strange font problems in other applications, you should revert these changes.
+
+
 # Permissions
 
 * You must be a member of the `video` group to write to the framebuffer device (i.e. `/dev/fb0`).
