@@ -1,6 +1,9 @@
-Get the code (beware of the git submodule):
+Get the code (beware of the git submodules):
 
-    git clone --recursive https://github.com/ev3dev/grx
+    git clone https://github.com/ev3dev/grx
+    git submodule update --init --depth 1 -- cmake
+    # there is also a submodule for the generated html docs used by readthedocs.org
+    # but you are just wasting bandwidth if you check it out
 
 Get the build dependencies:
 
