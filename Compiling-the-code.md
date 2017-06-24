@@ -3,7 +3,8 @@ Get the code (beware of the git submodules):
     git clone https://github.com/ev3dev/grx
     git submodule update --init --depth 1 -- cmake
     # there is also a submodule for the generated html docs used by readthedocs.org
-    # but you are just wasting bandwidth if you check it out
+    # but you are just wasting bandwidth if you check it out, you can ignore it...
+    git update-index --assume-unchanged doc/sphinx/_html_extra
 
 Get the build dependencies:
 
