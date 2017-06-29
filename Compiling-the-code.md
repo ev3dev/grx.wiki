@@ -1,6 +1,53 @@
+# Beginner (vscode)
+
+Here is the easy way to get hacking on GRX3 using [VSCode](https://code.visualstudio.com/).
+
+Currently, this is only working on Linux. Mac is coming soon. Windows - help wanted.
+
+* If you don't already have VSCode installed, get it from the link above.
+* [Fork the repository on GitHub](https://guides.github.com/activities/forking/).
+* Open a new window in VSCode.
+* If you haven't already cloned the git repository, click *Clone Git Repository...*
+
+  ![screenshot](images/vscode-clone-git-repository.png)
+
+  Follow the instructions in VSCode to finish cloning. You can find the URL on GitHub.
+
+  ![screenshot](images/github-clone-with-https.png)
+
+* Open the folder where you cloned the repository in VSCode. (If you cloned the repository using VSCode, it will ask if you want to open this folder as the last step.)
+
+* Next, install the recommended extensions. Open the command pallette (<kbd>F1</kbd> or <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>P</kdb>) and type `recommended`, then select *Extensions: Show Workspace Recommended Extensions*.
+
+  ![screenshot](images/vscode-recommended-extensions.png)
+
+  Install each of the listed extensions if they are not already installed.
+
+* Now, we need to install the build dependencies. Open a terminal in VSCode (<kbd>CTRL</kbd>+<kbd>`</kbd>) and run...
+
+  On Debian/Ubuntu:
+
+      ./setup.deb.py
+
+* Then we need to setup the build directory. In the terminal, run...
+
+      cmake -P setup.cmake
+
+* Now, we are good to go. Let's try debugging a python file. Open one of the python files in `example/python/` and set a breakpoint by clicking in the margin to the left of the line numbers.
+
+  ![screenshot](images/vscode-pixels-py.png)
+
+  Then select the debugger pane. Make sure *Run python file* is selected from the drop-down box, then click the green arrow to run. If all goes well, the code should compile and then the python program will run and stop on the breakpoint.
+
+  ![screenshot](images/vscode-pixels-py-debug.png)
+
+
+# Advanced (command-line)
+
 Get the code (beware of the git submodules):
 
     git clone https://github.com/ev3dev/grx
+    cd grx
     git submodule update --init --depth 1 -- cmake
     # there is also a submodule for the generated html docs used by readthedocs.org
     # but you are just wasting bandwidth if you check it out, you can ignore it...
@@ -8,31 +55,20 @@ Get the code (beware of the git submodules):
 
 Get the build dependencies:
 
-    * For now, you have to do this manually:
+    # Debian/Ubuntu
+    ./setup.deb.py
+    # Other platforms: TODO
 
-            head grx/debian/control
-            # look for Build-Depends:
-            # install the packages listed
-            sudo apt-get install <package> <package> ...
+Now create a build directory:
 
-    * TODO: once we publish a package, you can use the ev3dev.org package repository:
-
-            sudo apt-add-repository --enable-source "deb http://archive.ev3dev.org/debian jessie main"
-            sudo apt-key adv --keyserver pgp.mit.edu --recv-keys 2B210565
-            sudo apt-get udpate
-            sudo apt-get builddep grx
-
-Now create a build directory, preferably outside of the source directory:
-
-        mkdir build
-        cd build
+    mkdir build
+    cd build
 
 Then build it:
 
-        # If the build directory is not a sibling of the source code directory,
-        # replace `..` with the actual path to the source code.
-        cmake ../grx -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(pwd)/install
-        make
-        make install
+    cmake -DCMAKE_BUILD_TYPE=Debug ..
+    make
 
-Note: Since this library uses plugins, we need to install it locally to be able to actually use it. The commands above install it in the build directory instead of globally.
+All of the example programs have `run-*` targets, so you can run them using make. Example:
+
+    make run-python-paint
