@@ -1,4 +1,4 @@
-There is unfortunately a bit to do to get a sample program running besides just building it.
+There can unfortunately be a bit to do to get a program running besides just building it.
 
 # Bitmap Fonts
 
