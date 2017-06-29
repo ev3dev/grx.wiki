@@ -1,13 +1,13 @@
-GRX ships with a touchscreen calibration utility called `grx-calibrate` (under `tools/` in the source code).
+GRX ships with a touchscreen calibration utility called `grx-calibrate-touch` (under `tools/` in the source code).
 
 Simply run...
 
-    grx-calibrate
+    grx-calibrate-touch
 
 ...and follow the instructions on the screen. This will output a udev rules file that needs to be saved
 to `/etc/udev/rules.d/`. A clever person might run...
 
-    grx-calibrate | sudo tee -a /etc/udev/rules.d/99-libinput.rules
+    grx-calibrate-trouch | sudo tee -a /etc/udev/rules.d/99-libinput.rules
 
 ...to do this in a single command.
 
