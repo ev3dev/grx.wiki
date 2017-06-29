@@ -37,30 +37,26 @@ at `~/.config/font-manager/local.conf`. Example:
 If you notice any strange font problems in other applications, you should revert these changes.
 
 
-# Permissions
-
-* You must be a member of the `video` group to write to the framebuffer device (i.e. `/dev/fb0`).
-
-        sudo chmod -aG video $USER
-        newgrp video # or log out and log back in
-
-* You must be root to remotely manipulate the Linux console (see below).
-
 
 # Environment Variables
 
+For troubleshooting, you can view debug messages:
+
+    export G_MESSAGES_DEBUG=all
+
+You can override the video driver settings ([driver spec docs](http://docs.ev3dev.org/projects/grx/en/latest/c-api/mode.html#grx-set-driver)):
+
+    export GRX_DRIVER="gw 320 gh 240 dp 150"
+
 If you have installed the library somewhere other than the default `/usr/local/`, you will need to set some environment variables.
 
-    export INSTALL_DIR=$(pwd)/install # adjust this value if needed
+    export INSTALL_DIR=/path/to/install # adjust this value as needed
+    export ABI_VERSION=1 # this number may change in future releases
 
-    export GRX_FONT_PATH=$INSTALL_DIR/share/grx-3.0/fonts
+    export GRX_PLUGIN_PATH=$INSTALL_DIR/lib/grx-3.0/plugins/$ABI_VERSION
     export LD_LIBRARY_PATH=$INSTALL_DIR/lib
-
-    # if you are using the GObject introspection typelib (e.g. python examples)
+    # if you are using the GObject introspection typelib (e.g. python/gjs)
     export GI_TYPELIB_PATH=$INSTALL_DIR/lib/girepository-1.0
-
-    # for debug messages
-    export G_MESSAGES_DEBUG=all
 
 
 # Desktop Environment
@@ -87,6 +83,15 @@ GRX programs can run in a windowed desktop environment.
 
         # now you can run GRX programs...
         LD_LIBRARY_PATH=$BUILD/src $BUILD/example/$PROGRAM
+
+## Permissions
+
+* You must be a member of the `video` group to write to the framebuffer device (i.e. `/dev/fb0`).
+
+        sudo chmod -aG video $USER
+        newgrp video # or log out and log back in
+
+* You must be root to remotely manipulate the Linux console (e.g. from a remote SSH terminal).
 
 
 # Working with Small Displays
