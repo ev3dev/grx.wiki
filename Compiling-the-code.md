@@ -17,7 +17,7 @@ Currently, this is only working on Linux. Mac is coming soon. Windows - help wan
 
 * Open the folder where you cloned the repository in VSCode. (If you cloned the repository using VSCode, it will ask if you want to open this folder as the last step.)
 
-* Next, install the recommended extensions. Open the command pallette (<kbd>F1</kbd> or <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>P</kdb>) and type `recommended`, then select *Extensions: Show Workspace Recommended Extensions*.
+* Next, install the recommended extensions. Open the command pallette (<kbd>F1</kbd> or <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>P</kbd>) and type `recommended`, then select *Extensions: Show Workspace Recommended Extensions*.
 
   ![screenshot](images/vscode-recommended-extensions.png)
 
