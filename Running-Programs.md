@@ -73,7 +73,7 @@ GRX programs can run in a windowed desktop environment.
 # The Linux Console
 
 * These programs normally run from the Linux console (aka virtual terminals).
-* These are the terminals you access using <key>ALT</key>+<key>CTRL</key>+<key>F1</key>, <key>ALT</key>+<key>CTRL</key>+<key>F2</key>, etc.
+* These are the terminals you access using <kbd>ALT</kbd>+<kbd>CTRL</kbd>+<kbd>F1</kbd>, <kbd>ALT</kbd>+<kbd>CTRL</kbd>+<kbd>F2</kbd>, etc.
 * This means they will not work from a remote `ssh` terminal and they will not work
   from a local terminal in a window manager.
 * To run programs remotely, use [console-runner](https://github.com/ev3dev/console-runner/blob/ev3dev-stretch/doc/console-runner.rst).
