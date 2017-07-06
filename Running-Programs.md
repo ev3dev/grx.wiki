@@ -87,19 +87,3 @@ GRX programs can run in a windowed desktop environment.
 
 * You must be root to remotely manipulate the Linux console (e.g. from a remote SSH terminal).
 
-
-# Working with Small Displays
-
-If you have a small display, it will be hard to read any output of the program
-like text messages or error messages using `conspy`. To make it easier, we can
-redirect the output to another remote terminal. Open a second terminal and run
-
-    tty
-
-This should return something like `/dev/pts/2`. Now, back in the `conspy` terminal:
-
-    LD_LIBRARY_PATH=$BUILD/src $BUILD/example/$PROGRAM >/dev/pts/2 2>&1
-
-This will redirect `stdout` and `stderr` to the second remote terminal.
-
-
