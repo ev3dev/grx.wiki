@@ -51,12 +51,18 @@ You can override the video driver settings ([driver spec docs](http://docs.ev3de
 If you have installed the library somewhere other than the default `/usr/local/`, you will need to set some environment variables.
 
     export INSTALL_DIR=/path/to/install # adjust this value as needed
-    export ABI_VERSION=1 # this number may change in future releases
 
-    export GRX_PLUGIN_PATH=$INSTALL_DIR/lib/grx-3.0/plugins/$ABI_VERSION
     export LD_LIBRARY_PATH=$INSTALL_DIR/lib
     # if you are using the GObject introspection typelib (e.g. python/gjs)
     export GI_TYPELIB_PATH=$INSTALL_DIR/lib/girepository-1.0
+
+During development, when the library is not installed at all, you will need to also specify the plugin directory.
+
+    export BUILD_DIR=/path/to/build/dir # adjust this value as needed
+
+    export GRX_PLUGIN_PATH=$BUILD_DIR/plugins
+    export LD_LIBRARY_PATH=$BUILD_DIR/src
+    export GI_TYPELIB_PATH=$BUILD_DIR/src
 
 
 # Desktop Environment
@@ -70,19 +76,7 @@ GRX programs can run in a windowed desktop environment.
 * These are the terminals you access using <key>ALT</key>+<key>CTRL</key>+<key>F1</key>, <key>ALT</key>+<key>CTRL</key>+<key>F2</key>, etc.
 * This means they will not work from a remote `ssh` terminal and they will not work
   from a local terminal in a window manager.
-* To run programs remotely, use `conspy`:
-
-        # if something like a window manager is running on the display you want to use...
-        sudo chvt 6
-        # ...should get you a new login prompt. If you have more than one fbdev, then
-        # it will depend on `fbcon=map:?` in your kernel command line.
-
-        # then run...
-        sudo conspy
-        # ... and login
-
-        # now you can run GRX programs...
-        LD_LIBRARY_PATH=$BUILD/src $BUILD/example/$PROGRAM
+* To run programs remotely, use [console-runner](https://github.com/ev3dev/console-runner/blob/ev3dev-stretch/doc/console-runner.rst).
 
 ## Permissions
 
