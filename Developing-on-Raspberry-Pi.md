@@ -7,7 +7,7 @@ Only the current Raspbian (stretch) is supported.
 
     wget https://github.com/ev3dev/grx/raw/ev3dev-stretch/.travis/ev3dev-archive-keyring.gpg
     sudo mv ev3dev-archive-keyring.gpg /etc/apt/trusted.gpg.d/
-    sudo sh -c 'echo "deb http://archive.ev3dev.org/debian stretch main" > /etc/apt/sources.list.d/ev3dev.list'
+    sudo sh -c 'echo "deb http://archive.ev3dev.org/raspbian stretch main" > /etc/apt/sources.list.d/ev3dev.list'
     sudo apt update
     sudo apt install libgrx-3.0-dev console-runner
 
