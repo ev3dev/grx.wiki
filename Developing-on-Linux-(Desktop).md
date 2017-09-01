@@ -21,6 +21,8 @@ Only the current Debian stable (stretch) is supported.
     apt update
     apt install libgrx-3.0-dev libgrx-3.0-examples
 
+**IMPORTANT: The GRX3 library package enables bitmap fonts on your system. If you notice that fonts look bad in other programs, this is why. See <https://github.com/ev3dev/grx/wiki/Running-Programs#bitmap-fonts>.**
+
 # Run sample programs
 
 These are not installed in `$PATH`, so you have to use the absolute path.
