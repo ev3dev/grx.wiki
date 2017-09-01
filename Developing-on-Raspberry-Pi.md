@@ -11,6 +11,7 @@ Only the current Raspbian (stretch) is supported.
     sudo apt update
     sudo apt install libgrx-3.0-dev libgrx-3.0-examples console-runner
 
+**IMPORTANT: The GRX3 library package enables bitmap fonts on your system. If you notice that fonts look bad in other programs, this is why. See <https://github.com/ev3dev/grx/wiki/Running-Programs#bitmap-fonts>.**
 
 # Setup console-runner
 
