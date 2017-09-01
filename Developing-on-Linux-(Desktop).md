@@ -8,7 +8,7 @@ Only the current Ubuntu (zesty) and Ubuntu LTS (xenial) versions are supported.
 
     sudo apt-add-repository ppa:ev3dev/tools
     sudo apt update
-    sudo apt install libgrx-3.0-dev
+    sudo apt install libgrx-3.0-dev libgrx-3.0-examples
 
 ## Debian
 
@@ -19,16 +19,16 @@ Only the current Debian stable (stretch) is supported.
     mv ev3dev-archive-keyring.gpg /etc/apt/trusted.gpg.d/
     echo "deb http://archive.ev3dev.org/debian stretch main" > /etc/apt/sources.list.d/ev3dev.list
     apt update
-    apt install libgrx-3.0-dev
+    apt install libgrx-3.0-dev libgrx-3.0-examples
 
 # Run sample programs
 
 These are not installed in `$PATH`, so you have to use the absolute path.
 
-Example binary files are found in `/usr/lib/grx-3.0/examples/`. For example:
+Example binary files are found in `/usr/lib/x86_64-linux-gnu/grx-3.0/examples/`. For example:
 
-    /usr/lib/grx-3.0/examples/vala/life
+    /usr/lib/x86_64-linux-gnu/grx-3.0/examples/vala/life
 
 Example scripts (text files) are found in `/usr/share/doc/grx/examples/`. For example:
 
-    /usr/share/doc/grx/examples/python/life.py
+    /usr/share/doc/grx-3.0/examples/python/life.py
