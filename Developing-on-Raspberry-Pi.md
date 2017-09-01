@@ -9,7 +9,7 @@ Only the current Raspbian (stretch) is supported.
     sudo mv ev3dev-archive-keyring.gpg /etc/apt/trusted.gpg.d/
     sudo sh -c 'echo "deb http://archive.ev3dev.org/raspbian stretch main" > /etc/apt/sources.list.d/ev3dev.list'
     sudo apt update
-    sudo apt install libgrx-3.0-dev console-runner
+    sudo apt install libgrx-3.0-dev libgrx-3.0-examples console-runner
 
 
 # Setup console-runner
@@ -29,7 +29,7 @@ These are not installed in `$PATH`, so you have to use the absolute path.
 
 Example binary files are found in `/usr/lib/grx-3.0/examples/`. For example:
 
-    conrun /usr/lib/grx-3.0/examples/vala/life
+    conrun /usr/lib/arm-linux-gnueabihf/grx-3.0/examples/vala/life
 
 Example scripts (text files) are found in `/usr/share/doc/grx/examples/`. For example:
 
