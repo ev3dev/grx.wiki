@@ -27,7 +27,7 @@ Only the current Raspbian (stretch) is supported.
 
 These are not installed in `$PATH`, so you have to use the absolute path.
 
-Example binary files are found in `/usr/lib/grx-3.0/examples/`. For example:
+Example binary files are found in `/usr/lib/arm-linux-gnueabihf/grx-3.0/examples/`. For example:
 
     conrun /usr/lib/arm-linux-gnueabihf/grx-3.0/examples/vala/life
 
